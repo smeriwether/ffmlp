@@ -1,9 +1,20 @@
+import argparse
 import math
+import random
 
+import numpy as np
 import torch
 from torch import nn
 
 from wrte_pipeline import build_wrte_dataset
+
+
+def set_seed(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
 
 
 def make_tensors(dataset):
@@ -59,4 +70,9 @@ def predict():
     print(f"Mean predicted: {pred.mean().item():.2f}")
 
 
-predict()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Evaluate fantasy football MLP")
+    parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
+    args = parser.parse_args()
+    set_seed(args.seed)
+    predict()

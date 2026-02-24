@@ -66,6 +66,15 @@ PPR fantasy scoring:
 - Receiving: 1 pt / 10 yds, 6 pts / TD, 1 pt / reception
 - Fumbles: -2 pts
 
+## Reproducibility
+
+Both `train.py` and `predict.py` accept a `--seed` flag (default: `42`) that sets Python, NumPy, and PyTorch random seeds for reproducible results:
+
+```bash
+uv run python train.py --seed 123
+uv run python predict.py --seed 123
+```
+
 ## Model
 
 3-layer MLP (64 → 32 → 1) with ReLU activations, trained using Smooth L1 loss with early stopping.
