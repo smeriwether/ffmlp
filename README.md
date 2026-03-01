@@ -6,6 +6,8 @@ A neural network for predicting next-season fantasy football points per game for
 
 Requires Python 3.10+ and [uv](https://github.com/astral-sh/uv).
 
+Install dependencies (creates a virtual environment automatically):
+
 ```bash
 uv sync
 ```

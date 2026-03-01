@@ -1,0 +1,10 @@
+[project]
+name = "ffmlp"
+version = "0.1.0"
+description = "Neural network for predicting next-season fantasy football points per game"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch",
+]
